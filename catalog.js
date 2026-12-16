@@ -42,7 +42,7 @@ const subjects = [
 ];
 
 // ==========================================
-// ПОЛУЧЕНИЕ ПАРАМЕТРОВ ИЗ URL
+// ПАРАМЕТРЫ СТРАНИЦЫ
 // ==========================================
 
 const params = new URLSearchParams(window.location.search);
@@ -51,22 +51,25 @@ const selectedSection = params.get("section");
 const selectedMode = params.get("mode");
 
 // ==========================================
-// ПОЛУЧЕНИЕ HTML-ЭЛЕМЕНТОВ
+// HTML-ЭЛЕМЕНТЫ
 // ==========================================
 
 const catalog = document.getElementById("catalog");
 const pageTitle = document.getElementById("pageTitle");
 const pageDescription = document.getElementById("pageDescription");
 
-// Проверка наличия необходимых элементов
+// ==========================================
+// ПРОВЕРКА ЭЛЕМЕНТОВ
+// ==========================================
+
 if (!catalog || !pageTitle || !pageDescription) {
-    console.error(
-        "QUANTA LAB: Не найдены элементы catalog, pageTitle или pageDescription."
-    );
+
+    console.error("QUANTA LAB: Не найдены необходимые HTML-элементы.");
+
 } else {
 
 // ==========================================
-// НАЗВАНИЯ РЕЖИМОВ
+// РЕЖИМЫ ОБУЧЕНИЯ
 // ==========================================
 
 const modes = {
@@ -77,27 +80,11 @@ const modes = {
 };
 
 // ==========================================
-// СОЗДАНИЕ ССЫЛКИ НА ТЕМУ
+// ССЫЛКА НА СТРАНИЦУ ТЕМЫ
 // ==========================================
 
-function getTopicLink(topicId, mode) {
-
-    const allowedModes = ["theory", "test", "lab", "all"];
-
-    if (!allowedModes.includes(mode)) {
-        mode = "all";
-    }
-
-    // Все лабораторные открываются через одну универсальную страницу
-    if (mode === "lab") {
-        return "lessons/universal-lab.html?topic=" +
-            encodeURIComponent(topicId);
-    }
-
-    // Теория, тесты и полный материал темы
-    return "lessons/lesson.html?topic=" +
-        encodeURIComponent(topicId) +
-        "&mode=" + encodeURIComponent(mode);
+function getTopicLink(topicId) {
+    return topicId + ".html";
 }
 
 // ==========================================
@@ -120,22 +107,24 @@ function makeCard(title, description, link) {
 }
 
 // ==========================================
-// ОТОБРАЖЕНИЕ КАРТОЧЕК
+// ВЫВОД КАРТОЧЕК
 // ==========================================
 
 function renderCards(items) {
 
-    catalog.innerHTML = items.map(item =>
-        makeCard(
+    catalog.innerHTML = items.map(item => {
+
+        return makeCard(
             item.name,
             item.description,
             item.link
-        )
-    ).join("");
+        );
+
+    }).join("");
 }
 
 // ==========================================
-// 1. ЕСЛИ ВЫБРАН РАЗДЕЛ ФИЗИКИ
+// 1. ВЫБРАН РАЗДЕЛ ФИЗИКИ
 // ==========================================
 
 if (selectedSection) {
@@ -149,26 +138,22 @@ if (selectedSection) {
         pageTitle.textContent = section.name;
 
         pageDescription.textContent =
-            selectedMode
-                ? modes[selectedMode] || "Выбери тему для изучения."
-                : "Выбери тему для изучения.";
+            "Выбери тему для изучения.";
 
-        renderCards(
-            section.topics.map(topic => ({
+        const cards = section.topics.map(topic => {
 
+            return {
                 name: topic[1],
 
-                description: selectedMode
-                    ? (modes[selectedMode] || "Изучение темы")
-                    : "Теория, тест и виртуальная лабораторная работа",
+                description:
+                    "Изучение темы и виртуальная лабораторная работа",
 
-                link: getTopicLink(
-                    topic[0],
-                    selectedMode || "all"
-                )
+                link: getTopicLink(topic[0])
+            };
 
-            }))
-        );
+        });
+
+        renderCards(cards);
 
     } else {
 
@@ -182,7 +167,7 @@ if (selectedSection) {
 }
 
 // ==========================================
-// 2. ЕСЛИ ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
+// 2. ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
 // ==========================================
 
 else if (selectedMode) {
@@ -217,10 +202,7 @@ else if (selectedMode) {
 
                     description: section.name,
 
-                    link: getTopicLink(
-                        topic[0],
-                        selectedMode
-                    )
+                    link: getTopicLink(topic[0])
 
                 });
 
@@ -243,9 +225,9 @@ else {
     pageDescription.textContent =
         "Выбери раздел, а затем интересующую тебя тему.";
 
-    renderCards(
+    const cards = subjects.map(section => {
 
-        subjects.map(section => ({
+        return {
 
             name: section.name,
 
@@ -256,9 +238,11 @@ else {
                 "catalog.html?section=" +
                 encodeURIComponent(section.id)
 
-        }))
+        };
 
-    );
+    });
+
+    renderCards(cards);
 }
 
 }
