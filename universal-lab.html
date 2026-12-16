@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110c">
+<title>QUANTA LAB — Виртуальная лаборатория</title>
+
+<style>
+:root{
+--bg:#07110c;
+--panel:#101e16;
+--panel2:#17291e;
+--green:#38e879;
+--text:#f1f7f2;
+--muted:#a5b6aa;
+--border:#31513c;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif
+}
+header{
+padding:19px 5%;background:#0d1911;
+border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;
+gap:15px;flex-wrap:wrap
+}
+a{color:var(--green);text-decoration:none}
+.logo{font-size:23px;font-weight:bold;color:white}
+.logo span{color:var(--green)}
+.container{width:min(1200px,94%);margin:30px auto}
+h1{font-size:clamp(25px,4vw,36px)}
+h2{font-size:21px}
+.subtitle,.description{color:var(--muted);line-height:1.6}
+.panel{
+background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:22px;margin:20px 0
+}
+.simulator{
+display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px
+}
+.scene{
+background:#e8eee9;border-radius:13px;
+overflow:hidden;min-width:0
+}
+.scene-title{
+background:#cbd9ce;color:#263a2c;
+text-align:center;padding:13px;font-weight:bold
+}
+canvas{display:block;width:100%;height:auto}
+.instruments{display:flex;flex-direction:column;gap:12px}
+.instrument{
+background:#091710;border:1px solid var(--border);
+border-radius:12px;padding:15px
+}
+.instrument-name{font-size:13px;color:var(--muted);margin-bottom:9px}
+.instrument-value{
+font-size:26px;color:var(--green);
+font-weight:bold;overflow-wrap:anywhere
+}
+.instrument-unit{font-size:12px;color:var(--muted);margin-top:4px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.control{
+background:var(--panel2);padding:16px;
+border-radius:11px;min-width:0
+}
+.control label{display:block;font-weight:bold;margin-bottom:12px}
+input[type=range]{
+width:100%;accent-color:var(--green);cursor:pointer
+}
+.number-input{
+width:100%;margin-top:10px;padding:10px;
+color:var(--green);background:#091710;
+border:1px solid var(--border);border-radius:8px;
+font-size:16px
+}
+.control-value{color:var(--green);font-size:15px;margin-top:9px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{
+border:0;border-radius:9px;padding:12px 17px;
+background:var(--green);color:#07110c;
+font-weight:bold;cursor:pointer
+}
+button.secondary{
+background:#263c2d;color:white;border:1px solid var(--border)
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.info-grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;margin-top:18px
+}
+.info-grid div{
+background:var(--panel2);padding:14px;
+border-radius:10px;min-width:0
+}
+.info-grid span{
+display:block;color:var(--muted);
+font-size:13px;margin-bottom:8px
+}
+.info-grid strong{
+color:var(--green);font-size:19px;overflow-wrap:anywhere
+}
+.formula{
+font-size:23px;color:var(--green);text-align:center;
+padding:18px;background:var(--panel2);border-radius:10px
+}
+.description{line-height:1.7}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:12px;text-align:center;border-bottom:1px solid var(--border)}
+th{color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.analysis{
+background:var(--panel2);padding:17px;
+border-left:4px solid var(--green);border-radius:8px;line-height:1.7
+}
+@media(max-width:760px){
+.simulator{grid-template-columns:1fr}
+.instruments{display:grid;grid-template-columns:repeat(3,1fr)}
+.instrument-value{font-size:20px}
+}
+@media(max-width:520px){
+.controls,.info-grid{grid-template-columns:1fr}
+.instruments{grid-template-columns:1fr}
+.panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../index.html" class="logo">QUANTA<span>LAB</span></a>
+<a href="../index.html#laboratories">← К лабораториям</a>
+</header>
+
+<main class="container">
+
+<h1 id="title">Виртуальная лаборатория</h1>
+<p class="subtitle" id="intro"></p>
+
+<section class="panel">
+<h2>Экспериментальная установка</h2>
+<div class="simulator">
+<div class="scene">
+<div class="scene-title" id="sceneTitle"></div>
+<canvas id="scene" width="800" height="390"></canvas>
+</div>
+
+<div class="instruments">
+<div class="instrument">
+<div class="instrument-name" id="meter1name"></div>
+<div class="instrument-value" id="meter1">0</div>
+<div class="instrument-unit" id="meter1unit"></div>
+</div>
+<div class="instrument">
+<div class="instrument-name" id="meter2name"></div>
+<div class="instrument-value" id="meter2">0</div>
+<div class="instrument-unit" id="meter2unit"></div>
+</div>
+<div class="instrument">
+<div class="instrument-name">Результат опыта</div>
+<div class="instrument-value" id="meter3">0</div>
+<div class="instrument-unit" id="meter3unit"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Управление экспериментом</h2>
+
+<div class="controls">
+<div class="control">
+<label id="labelA" for="paramA"></label>
+<input id="paramA" type="range">
+<input id="numberA" class="number-input" type="number">
+<div class="control-value" id="valueA"></div>
+</div>
+
+<div class="control">
+<label id="labelB" for="paramB"></label>
+<input id="paramB" type="range">
+<input id="numberB" class="number-input" type="number">
+<div class="control-value" id="valueB"></div>
+</div>
+</div>
+
+<div class="buttons">
+<button id="start">▶ Запустить опыт</button>
+<button id="pause" class="secondary">Ⅱ Пауза</button>
+<button id="reset" class="secondary">↻ Сбросить</button>
+<button id="record">＋ Записать измерение</button>
+</div>
+
+<div class="info-grid">
+<div><span>Состояние</span><strong id="status">Ожидание</strong></div>
+<div><span>Время опыта</span><strong id="clock">0.0 с</strong></div>
+<div><span>Расчётное значение</span><strong id="result">0</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Физическая зависимость</h2>
+<div class="formula" id="formula"></div>
+<p class="description" id="explanation"></p>
+</section>
+
+<section class="panel">
+<h2>Журнал измерений</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Параметр 1</th>
+<th>Параметр 2</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody id="records">
+<tr><td colspan="4" class="empty">Измерений пока нет</td></tr>
+</tbody>
+</table>
+</div>
+<div class="buttons">
+<button id="clear" class="secondary">Очистить журнал</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Анализ результатов</h2>
+<div class="analysis" id="analysis">
+Проведи опыт и зафиксируй измерения.
+</div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+/* НАСТРОЙКИ 15 ЛАБОРАТОРИЙ */
+
+const configs = {
+kinematics:{
+title:"Кинематика — равномерное движение",
+intro:"Исследуй зависимость пути от скорости и времени движения.",
+scene:"ДВИЖЕНИЕ ТЕЛА ПО ПРЯМОЙ",
+a:"Скорость v",b:"Время t",
+u1:"м/с",u2:"с",u3:"м",
+minA:1,maxA:30,valA:10,minB:1,maxB:30,valB:5,
+formula:"s = v · t",
+explain:"При равномерном движении путь равен произведению скорости на время.",
+calc:(a,b)=>a*b,
+names:["Скорость","Время","Путь"],
+type:"kinematics"
+},
+
+dynamics:{
+title:"Динамика — второй закон Ньютона",
+intro:"Исследуй, как сила и масса влияют на ускорение.",
+scene:"ДВИЖЕНИЕ ТЕЛА ПОД ДЕЙСТВИЕМ СИЛЫ",
+a:"Сила F",b:"Масса m",
+u1:"Н",u2:"кг",u3:"м/с²",
+minA:1,maxA:30,valA:10,minB:1,maxB:20,valB:5,
+formula:"a = F / m",
+explain:"Ускорение прямо пропорционально силе и обратно пропорционально массе.",
+calc:(a,b)=>a/b,
+names:["Сила","Масса","Ускорение"],
+type:"dynamics"
+},
+
+statics:{
+title:"Статика — правило моментов",
+intro:"Изучи равновесие рычага и зависимость момента силы от плеча.",
+scene:"РЫЧАГ И ТОЧКА ОПОРЫ",
+a:"Сила F",b:"Плечо l",
+u1:"Н",u2:"м",u3:"Н·м",
+minA:1,maxA:30,valA:10,minB:1,maxB:10,valB:4,
+formula:"M = F · l",
+explain:"Момент силы зависит от величины силы и длины плеча.",
+calc:(a,b)=>a*b,
+names:["Сила","Плечо","Момент силы"],
+type:"statics"
+},
+
+conservation:{
+title:"Законы сохранения — импульс тела",
+intro:"Исследуй, как масса и скорость определяют импульс тела.",
+scene:"ДВИЖУЩЕЕСЯ ТЕЛО",
+a:"Масса m",b:"Скорость v",
+u1:"кг",u2:"м/с",u3:"кг·м/с",
+minA:1,maxA:20,valA:5,minB:1,maxB:30,valB:10,
+formula:"p = m · v",
+explain:"Импульс тела равен произведению массы на скорость.",
+calc:(a,b)=>a*b,
+names:["Масса","Скорость","Импульс"],
+type:"conservation"
+},
+
+energy:{
+title:"Работа и энергия",
+intro:"Исследуй, как сила и перемещение влияют на механическую работу.",
+scene:"СОВЕРШЕНИЕ МЕХАНИЧЕСКОЙ РАБОТЫ",
+a:"Сила F",b:"Перемещение s",
+u1:"Н",u2:"м",u3:"Дж",
+minA:1,maxA:50,valA:10,minB:1,maxB:30,valB:5,
+formula:"A = F · s",
+explain:"Если сила направлена вдоль перемещения, работа равна произведению силы на перемещение.",
+calc:(a,b)=>a*b,
+names:["Сила","Перемещение","Работа"],
+type:"energy"
+},
+
+charge:{
+title:"Электрический заряд — закон Кулона",
+intro:"Исследуй взаимодействие двух точечных электрических зарядов.",
+scene:"ВЗАИМОДЕЙСТВИЕ ЭЛЕКТРИЧЕСКИХ ЗАРЯДОВ",
+a:"Заряд q₁",b:"Заряд q₂",
+u1:"мкКл",u2:"мкКл",u3:"Н",
+minA:1,maxA:10,valA:5,minB:1,maxB:10,valB:4,
+formula:"F = k · |q₁ · q₂| / r²",
+explain:"Расстояние между зарядами постоянно и равно 0,1 м.",
+calc:(a,b)=>8.99e9*a*b*1e-12/0.01,
+names:["Заряд q₁","Заряд q₂","Сила Кулона"],
+type:"charge"
+},
+
+current:{
+title:"Электрический ток — закон Ома",
+intro:"Исследуй зависимость силы тока от напряжения и сопротивления.",
+scene:"ЭЛЕКТРИЧЕСКАЯ ЦЕПЬ",
+a:"Напряжение U",b:"Сопротивление R",
+u1:"В",u2:"Ом",u3:"А",
+minA:1,maxA:24,valA:12,minB:1,maxB:30,valB:4,
+formula:"I = U / R",
+explain:"Сила тока прямо пропорциональна напряжению и обратно пропорциональна сопротивлению.",
+calc:(a,b)=>a/b,
+names:["Напряжение","Сопротивление","Сила тока"],
+type:"current"
+},
+
+voltage:{
+title:"Электрическое напряжение",
+intro:"Изучи связь работы электрического поля и величины заряда.",
+scene:"РАБОТА ЭЛЕКТРИЧЕСКОГО ПОЛЯ",
+a:"Работа A",b:"Заряд q",
+u1:"Дж",u2:"Кл",u3:"В",
+minA:1,maxA:100,valA:20,minB:1,maxB:20,valB:4,
+formula:"U = A / q",
+explain:"Напряжение равно отношению работы электрического поля к заряду.",
+calc:(a,b)=>a/b,
+names:["Работа","Заряд","Напряжение"],
+type:"voltage"
+},
+
+resistance:{
+title:"Электрическое сопротивление",
+intro:"Определи сопротивление участка цепи по напряжению и силе тока.",
+scene:"РЕЗИСТОР В ЭЛЕКТРИЧЕСКОЙ ЦЕПИ",
+a:"Напряжение U",b:"Сила тока I",
+u1:"В",u2:"А",u3:"Ом",
+minA:1,maxA:30,valA:12,minB:1,maxB:10,valB:2,
+formula:"R = U / I",
+explain:"Сопротивление равно отношению напряжения к силе тока.",
+calc:(a,b)=>a/b,
+names:["Напряжение","Сила тока","Сопротивление"],
+type:"resistance"
+},
+
+"ohm-full":{
+title:"Закон Ома для полной цепи",
+intro:"Исследуй влияние ЭДС и сопротивления на силу тока.",
+scene:"ЗАМКНУТАЯ ЭЛЕКТРИЧЕСКАЯ ЦЕПЬ",
+a:"ЭДС ε",b:"Внешнее сопротивление R",
+u1:"В",u2:"Ом",u3:"А",
+minA:1,maxA:24,valA:12,minB:1,maxB:30,valB:4,
+formula:"I = ε / (R + r)",
+explain:"Внутреннее сопротивление источника равно 1 Ом.",
+calc:(a,b)=>a/(b+1),
+names:["ЭДС","Внешнее сопротивление","Сила тока"],
+type:"full"
+},
+
+"magnetic-field":{
+title:"Магнитное поле прямого проводника",
+intro:"Изучи магнитное поле вокруг проводника с током.",
+scene:"МАГНИТНЫЕ ЛИНИИ ВОКРУГ ПРОВОДНИКА",
+a:"Ток I",b:"Расстояние r",
+u1:"А",u2:"см",u3:"мкТл",
+minA:1,maxA:15,valA:5,minB:1,maxB:20,valB:5,
+formula:"B = μ₀I / (2πr)",
+explain:"Магнитная индукция увеличивается с током и уменьшается с расстоянием.",
+calc:(a,b)=>2e-7*a/(b/100)*1e6,
+names:["Сила тока","Расстояние","Магнитная индукция"],
+type:"field"
+},
+
+"magnetic-induction":{
+title:"Магнитная индукция",
+intro:"Определи магнитную индукцию по силе Ампера.",
+scene:"ПРОВОДНИК В МАГНИТНОМ ПОЛЕ",
+a:"Сила Ампера F",b:"Ток I",
+u1:"Н",u2:"А",u3:"Тл",
+minA:1,maxA:30,valA:6,minB:1,maxB:15,valB:3,
+formula:"B = F / (I · l)",
+explain:"Длина проводника равна 1 м, угол равен 90°.",
+calc:(a,b)=>a/b,
+names:["Сила Ампера","Сила тока","Индукция"],
+type:"induction"
+},
+
+ampere:{
+title:"Сила Ампера",
+intro:"Изучи действие магнитного поля на проводник с током.",
+scene:"ПРОВОДНИК С ТОКОМ В МАГНИТНОМ ПОЛЕ",
+a:"Индукция B",b:"Ток I",
+u1:"Тл",u2:"А",u3:"Н",
+minA:1,maxA:10,valA:2,minB:1,maxB:15,valB:3,
+formula:"F = B · I · l · sin α",
+explain:"Длина проводника равна 1 м, угол равен 90°.",
+calc:(a,b)=>a*b,
+names:["Индукция","Ток","Сила Ампера"],
+type:"ampere"
+},
+
+lorentz:{
+title:"Сила Лоренца",
+intro:"Исследуй действие магнитного поля на движущуюся заряженную частицу.",
+scene:"ЗАРЯЖЕННАЯ ЧАСТИЦА В МАГНИТНОМ ПОЛЕ",
+a:"Заряд |q|",b:"Скорость v",
+u1:"мкКл",u2:"м/с",u3:"Н",
+minA:1,maxA:10,valA:2,minB:1,maxB:30,valB:4,
+formula:"F = |q| · v · B · sin α",
+explain:"Магнитная индукция равна 1 Тл, угол равен 90°.",
+calc:(a,b)=>a*1e-6*b,
+names:["Модуль заряда","Скорость","Сила Лоренца"],
+type:"lorentz"
+},
+
+"electromagnetic-induction":{
+title:"Электромагнитная индукция",
+intro:"Исследуй появление ЭДС в катушке при изменении магнитного потока.",
+scene:"ДВИЖЕНИЕ МАГНИТА ОТНОСИТЕЛЬНО КАТУШКИ",
+a:"Число витков N",b:"Изменение потока за секунду",
+u1:"витков",u2:"Вб/с",u3:"В",
+minA:1,maxA:100,valA:20,minB:1,maxB:10,valB:3,
+formula:"|ε| = N · |ΔΦ / Δt|",
+explain:"ЭДС индукции равна произведению числа витков на скорость изменения магнитного потока.",
+calc:(a,b)=>a*b,
+names:["Число витков","Изменение потока","ЭДС индукции"],
+type:"coil"
+}
+};
+
+/* ОСНОВНЫЕ ПЕРЕМЕННЫЕ */
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const topic = params.get("topic") || "kinematics";
+const cfg = configs[topic] || configs.kinematics;
+
+const canvas = $("scene");
+const ctx = canvas.getContext("2d");
+
+let a = cfg.valA;
+let b = cfg.valB;
+let time = 0;
+let running = false;
+let lastTime = null;
+let animationId = null;
+let records = [];
+
+/* ЗАПОЛНЕНИЕ СТРАНИЦЫ */
+
+$("title").textContent = cfg.title;
+$("intro").textContent = cfg.intro;
+$("sceneTitle").textContent = cfg.scene;
+$("labelA").textContent = cfg.a;
+$("labelB").textContent = cfg.b;
+$("meter1name").textContent = cfg.names[0];
+$("meter2name").textContent = cfg.names[1];
+$("meter1unit").textContent = cfg.u1;
+$("meter2unit").textContent = cfg.u2;
+$("meter3unit").textContent = cfg.u3;
+$("formula").textContent = cfg.formula;
+$("explanation").textContent = cfg.explain;
+
+function setupInput(id,min,max,value){
+const el = $(id);
+el.min = min;
+el.max = max;
+el.step = "any";
+el.value = value;
+}
+
+setupInput("paramA",cfg.minA,cfg.maxA,a);
+setupInput("paramB",cfg.minB,cfg.maxB,b);
+setupInput("numberA",cfg.minA,cfg.maxA,a);
+setupInput("numberB",cfg.minB,cfg.maxB,b);
+
+/* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
+
+function clamp(n,min,max){
+return Math.max(min,Math.min(max,n));
+}
+
+function fmt(n){
+if(!Number.isFinite(n)) return "—";
+if(Math.abs(n)>=100000 || (Math.abs(n)>0 && Math.abs(n)<0.001)){
+return n.toExponential(3);
+}
+return Number(n.toFixed(3)).toString();
+}
+
+function result(){
+return cfg.calc(a,b);
+}
+
+function line(x1,y1,x2,y2,color="#263b2c",width=4){
+ctx.strokeStyle=color;
+ctx.lineWidth=width;
+ctx.beginPath();
+ctx.moveTo(x1,y1);
+ctx.lineTo(x2,y2);
+ctx.stroke();
+}
+
+function circle(x,y,r,color){
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fill();
+}
+
+function txt(s,x,y,size=19,color="#263b2c"){
+ctx.fillStyle=color;
+ctx.font="bold "+size+"px Arial";
+ctx.fillText(s,x,y);
+}
+
+function arrow(x1,y1,x2,y2,color="#d44b42"){
+line(x1,y1,x2,y2,color,5);
+const angle=Math.atan2(y2-y1,x2-x1);
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.moveTo(x2,y2);
+ctx.lineTo(x2-14*Math.cos(angle-.5),y2-14*Math.sin(angle-.5));
+ctx.lineTo(x2-14*Math.cos(angle+.5),y2-14*Math.sin(angle+.5));
+ctx.closePath();
+ctx.fill();
+}
+
+function base(){
+ctx.clearRect(0,0,800,390);
+ctx.fillStyle="#e8eee9";
+ctx.fillRect(0,0,800,390);
+}
+
+function drawCart(x,y=235){
+ctx.fillStyle="#29945a";
+ctx.fillRect(x,y,85,45);
+circle(x+18,y+53,11,"#26382b");
+circle(x+67,y+53,11,"#26382b");
+}
+
+function drawCircuit(){
+line(150,100,650,100);
+line(150,100,150,290);
+line(650,100,650,290);
+line(150,290,650,290);
+line(135,160,165,160,"#d44b42",4);
+line(140,180,160,180,"#d44b42",3);
+
+ctx.fillStyle="#d6a64a";
+ctx.fillRect(350,80,100,40);
+txt("R",390,75);
+}
+
+function drawMagneticDots(){
+for(let x=170;x<=650;x+=65){
+for(let y=100;y<=300;y+=65){
+circle(x,y,12,"#3975d7");
+line(x-5,y-5,x+5,y+5,"white",2);
+line(x-5,y+5,x+5,y-5,"white",2);
+}
+}
+}
+
+function drawParticle(x,y,color="#d44b42"){
+circle(x,y,11,color);
+circle(x-3,y-3,3,"#ffffff");
+}
+
+function drawGround(){
+line(50,300,750,300,"#66776b",6);
+}
+
+/* РИСОВАНИЕ ЭКСПЕРИМЕНТОВ */
+
+function draw(){
+
+base();
+
+const value=result();
+const t=time;
+
+switch(cfg.type){
+
+case "kinematics":{
+drawGround();
+
+const speed=clamp(a/30,.05,1);
+const x=70+((t*speed*150)%620);
+
+drawCart(x,235);
+
+arrow(100,190,100+clamp(a*8,20,250),190);
+txt("v = "+fmt(a)+" м/с",65,65);
+txt("t = "+fmt(b)+" с",65,100);
+txt("s = "+fmt(value)+" м",65,135);
+
+line(70,325,x+40,325,"#29945a",3);
+circle(x+40,325,5,"#29945a");
+break;
+}
+
+case "dynamics":{
+drawGround();
+
+const acceleration=clamp(a/b,.1,10);
+const distance=running
+?((acceleration*t*t*9)%540)
+:0;
+
+const x=80+distance;
+drawCart(x,235);
+
+const forceLength=clamp(a*6,20,220);
+arrow(x+90,255,x+90+forceLength,255);
+
+txt("F = "+a+" Н",65,65);
+txt("m = "+b+" кг",65,100);
+txt("a = "+fmt(value)+" м/с²",65,135);
+txt("Ускорение зависит от F и m",65,175,16);
+
+break;
+}
+
+case "statics":{
+const imbalance=clamp((a-b*2)/30,-.35,.35);
+const angle=imbalance+(running?Math.sin(t*2)*.025:0);
+
+ctx.save();
+ctx.translate(400,240);
+ctx.rotate(angle);
+
+line(-300,0,300,0,"#29945a",9);
+
+ctx.fillStyle="#4b8cbb";
+ctx.fillRect(-clamp(b*20,35,180)-25,-48,50,48);
+
+ctx.fillStyle="#d18c3d";
+ctx.fillRect(clamp(b*20,35,180)-25,-48,50,48);
+
+ctx.restore();
+
+ctx.fillStyle="#b5c8ba";
+ctx.beginPath();
+ctx.moveTo(400,240);
+ctx.lineTo(360,320);
+ctx.lineTo(440,320);
+ctx.fill();
+
+arrow(400-clamp(b*20,35,180),100,400-clamp(b*20,35,180),185);
+arrow(400+clamp(b*20,35,180),100,400+clamp(b*20,35,180),185);
+
+txt("F = "+a+" Н",65,65);
+txt("l = "+b+" м",560,65);
+txt("M = "+fmt(value)+" Н·м",300,365);
+break;
+}
+
+case "conservation":{
+drawGround();
+
+const speed=clamp(b/30,.05,1);
+const x=70+((running?t*speed*130:0)%620);
+const radius=clamp(14+a,15,35);
+
+circle(x+radius,250,radius,"#29945a");
+arrow(x+radius+15,250,x+radius+clamp(b*5,25,150),250);
+
+txt("m = "+a+" кг",65,65);
+txt("v = "+b+" м/с",65,100);
+txt("p = "+fmt(value)+" кг·м/с",65,135);
+break;
+}
+
+case "energy":{
+drawGround();
+
+const target=clamp(b*15,20,520);
+const movement=running?(Math.sin(t*1.7)*.5+.5)*target:target*.25;
+const x=90+movement;
+
+drawCart(x,235);
+
+const forceLength=clamp(a*5,20,260);
+arrow(x+42,205,x+42+forceLength,205,"#d44b42");
+
+arrow(90,340,90+target,340,"#29945a");
+
+txt("F = "+a+" Н",65,65);
+txt("s = "+b+" м",65,100);
+txt("A = "+fmt(value)+" Дж",65,135);
+txt("Сила",65,185,16,"#d44b42");
+txt("Перемещение",300,375,16,"#29945a");
+break;
+}
+
+case "charge":{
+const separation=clamp(100+(a+b)*9,120,300);
+const left=400-separation/2;
+const right=400+separation/2;
+
+circle(left,205,clamp(18+a*2,20,42),"#dc5555");
+circle(right,205,clamp(18+b*2,20,42),"#4788d0");
+
+txt("+",left-10,215,30,"white");
+txt("+",right-10,215,30,"white");
+
+const force=clamp((a*b)/100,0.1,1);
+arrow(left-45,205,left-45-force*55,205);
+arrow(right+45,205,right+45+force*55,205);
+
+txt("q₁ = "+a+" мкКл",65,65);
+txt("q₂ = "+b+" мкКл",550,65);
+txt("F = "+fmt(value)+" Н",300,345);
+txt("Отталкивание одноимённых зарядов",180,295,17);
+break;
+}
+
+case "current":
+case "resistance":
+case "voltage":
+case "full":{
+drawCircuit();
+
+let current;
+if(cfg.type==="current") current=value;
+else if(cfg.type==="full") current=value;
+else if(cfg.type==="resistance") current=b;
+else current=a;
+
+const particleSpeed=clamp(current*.5,.5,10);
+const offset=running?(t*particleSpeed*35)%400:0;
+
+for(let i=0;i<8;i++){
+const x=180+((i*55+offset)%430);
+circle(x,290,6,"#d44b42");
+}
+
+if(cfg.type==="current"){
+txt("U = "+a+" В",65,55);
+txt("R = "+b+" Ом",540,55);
+txt("I = "+fmt(value)+" А",300,350);
+}
+else if(cfg.type==="resistance"){
+txt("U = "+a+" В",65,55);
+txt("I = "+b+" А",540,55);
+txt("R = "+fmt(value)+" Ом",300,350);
+}
+else if(cfg.type==="voltage"){
+txt("A = "+a+" Дж",65,55);
+txt("q = "+b+" Кл",540,55);
+txt("U = "+fmt(value)+" В",300,350);
+}
+else{
+txt("ε = "+a+" В",65,55);
+txt("R = "+b+" Ом",540,55);
+txt("r = 1 Ом",540,80);
+txt("I = "+fmt(value)+" А",300,350);
+}
+break;
+}
+
+case "field":{
+line(400,45,400,335,"#d44b42",9);
+circle(400,190,13,"#d44b42");
+
+const radius=clamp(30+b*9,40,210);
+const intensity=clamp(a/15,.1,1);
+
+for(let r=radius;r<=radius+100;r+=30){
+ctx.beginPath();
+ctx.strokeStyle="#3975d7";
+ctx.lineWidth=1+intensity*3;
+ctx.arc(400,190,r,0,Math.PI*2);
+ctx.stroke();
+}
+
+if(running){
+const angle=t*2;
+circle(400+Math.cos(angle)*radius,190+Math.sin(angle)*radius,7,"#d44b42");
+}
+
+txt("I = "+a+" А",65,65);
+txt("r = "+b+" см",65,100);
+txt("B = "+fmt(value)+" мкТл",65,135);
+break;
+}
+
+case "induction":
+case "ampere":{
+drawMagneticDots();
+
+const forceLength=clamp(value*15,20,230);
+line(100,200,700,200,"#d18c3d",12);
+
+if(cfg.type==="induction"){
+arrow(400-forceLength/2,200,400+forceLength/2,200);
+txt("F = "+a+" Н",65,55);
+txt("I = "+b+" А",560,55);
+txt("B = "+fmt(value)+" Тл",300,350);
+}
+else{
+arrow(400-forceLength/2,200,400+forceLength/2,200);
+arrow(400,190,400,190-forceLength,"#29945a");
+
+txt("B = "+a+" Тл",65,55);
+txt("I = "+b+" А",560,55);
+txt("F = "+fmt(value)+" Н",300,350);
+}
+break;
+}
+
+case "lorentz":{
+drawMagneticDots();
+
+const radius=clamp(35+a*b*2,40,140);
+const angle=running?t*2:0;
+
+ctx.beginPath();
+ctx.strokeStyle="#29945a";
+ctx.lineWidth=5;
+ctx.arc(400,210,radius,0,Math.PI*2);
+ctx.stroke();
+
+const px=400+Math.cos(angle)*radius;
+const py=210+Math.sin(angle)*radius;
+
+drawParticle(px,py);
+
+txt("q = "+a+" мкКл",65,55);
+txt("v = "+b+" м/с",65,90);
+txt("F = "+fmt(value)+" Н",65,125);
+break;
+}
+
+case "coil":{
+const coils=clamp(Math.round(a/5),3,20);
+
+for(let i=0;i<coils;i++){
+ctx.beginPath();
+ctx.strokeStyle="#b47b37";
+ctx.lineWidth=5;
+ctx.ellipse(360+i*8,205,22,85,0,0,Math.PI*2);
+ctx.stroke();
+}
+
+const magnetX=running
+?300+Math.sin(t*1.5)*180
+:300;
+
+ctx.fillStyle="#3975d7";
+ctx.fillRect(magnetX-35,175,70,60);
+ctx.fillStyle="#ffffff";
+txt("N",magnetX-9,195,16,"white");
+
+txt("N = "+a+" витков",65,55);
+txt("ΔΦ/Δt = "+b+" Вб/с",65,90);
+txt("ε = "+fmt(value)+" В",65,125);
+
+if(running){
+arrow(magnetX+45,205,magnetX+75,205,"#d44b42");
+}
+break;
+}
+
+}
+}
+
+/* ОБНОВЛЕНИЕ ПОКАЗАНИЙ */
+
+function update(){
+$("valueA").textContent=fmt(a)+" "+cfg.u1;
+$("valueB").textContent=fmt(b)+" "+cfg.u2;
+
+$("meter1").textContent=fmt(a);
+$("meter2").textContent=fmt(b);
+$("meter3").textContent=fmt(result());
+
+$("result").textContent=fmt(result())+" "+cfg.u3;
+$("clock").textContent=fmt(time)+" с";
+
+draw();
+}
+
+/* ИЗМЕНЕНИЕ ПАРАМЕТРОВ */
+
+function changeValue(which,raw){
+if(raw==="" || !Number.isFinite(Number(raw))) return;
+
+const isA=which==="A";
+const min=isA?cfg.minA:cfg.minB;
+const max=isA?cfg.maxA:cfg.maxB;
+
+const value=clamp(Number(raw),min,max);
+
+if(isA){
+a=value;
+$("paramA").value=value;
+$("numberA").value=value;
+}
+else{
+b=value;
+$("paramB").value=value;
+$("numberB").value=value;
+}
+
+update();
+}
+
+$("paramA").addEventListener("input",e=>changeValue("A",e.target.value));
+$("paramB").addEventListener("input",e=>changeValue("B",e.target.value));
+
+$("numberA").addEventListener("input",e=>changeValue("A",e.target.value));
+$("numberB").addEventListener("input",e=>changeValue("B",e.target.value));
+
+/* АНИМАЦИЯ */
+
+function tick(now){
+if(!running) return;
+
+if(lastTime===null) lastTime=now;
+
+const delta=Math.min((now-lastTime)/1000,.05);
+time+=delta;
+lastTime=now;
+
+$("clock").textContent=fmt(time)+" с";
+
+draw();
+
+animationId=requestAnimationFrame(tick);
+}
+
+$("start").addEventListener("click",()=>{
+if(running) return;
+
+running=true;
+lastTime=null;
+
+$("status").textContent="Опыт выполняется";
+animationId=requestAnimationFrame(tick);
+});
+
+$("pause").addEventListener("click",()=>{
+running=false;
+
+if(animationId!==null){
+cancelAnimationFrame(animationId);
+}
+
+animationId=null;
+lastTime=null;
+
+$("status").textContent="Пауза";
+draw();
+});
+
+$("reset").addEventListener("click",()=>{
+running=false;
+
+if(animationId!==null){
+cancelAnimationFrame(animationId);
+}
+
+animationId=null;
+lastTime=null;
+
+time=0;
+a=cfg.valA;
+b=cfg.valB;
+
+$("paramA").value=a;
+$("paramB").value=b;
+$("numberA").value=a;
+$("numberB").value=b;
+
+$("status").textContent="Ожидание";
+
+update();
+});
+
+/* ЖУРНАЛ ИЗМЕРЕНИЙ */
+
+function renderRecords(){
+const body=$("records");
+body.innerHTML="";
+
+if(records.length===0){
+body.innerHTML='<tr><td colspan="4" class="empty">Измерений пока нет</td></tr>';
+$("analysis").textContent="Проведи опыт и зафиксируй измерения.";
+return;
+}
+
+records.forEach((r,i)=>{
+const tr=document.createElement("tr");
+
+[
+i+1,
+fmt(r.a)+" "+cfg.u1,
+fmt(r.b)+" "+cfg.u2,
+fmt(r.value)+" "+cfg.u3
+].forEach(v=>{
+const td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
+});
+
+body.appendChild(tr);
+});
+
+const average=records.reduce((sum,r)=>sum+r.value,0)/records.length;
+
+$("analysis").textContent=
+"Количество измерений: "+records.length+
+". Средний результат: "+fmt(average)+" "+cfg.u3+
+". Первый результат: "+fmt(records[0].value)+
+". Последний результат: "+fmt(records[records.length-1].value)+
+". Сравни результаты при разных значениях параметров.";
+}
+
+$("record").addEventListener("click",()=>{
+records.push({
+a:a,
+b:b,
+value:result()
+});
+
+renderRecords();
+});
+
+$("clear").addEventListener("click",()=>{
+records=[];
+renderRecords();
+});
+
+/* ПЕРВЫЙ ЗАПУСК */
+
+update();
+
+</script>
+</body>
+</html>

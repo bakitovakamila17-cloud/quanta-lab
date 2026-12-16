@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUANTA LAB — Изучение физики</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <main class="lesson-container">
+
+        <header class="lesson-header">
+            <p id="lessonGroup"></p>
+            <h1 id="lessonTitle">Загрузка темы...</h1>
+            <p id="shortIntro"></p>
+        </header>
+
+        <section id="theorySection">
+            <h2>Теоретический материал</h2>
+
+            <div class="content-card">
+                <h3>Определение</h3>
+                <p id="definition"></p>
+            </div>
+
+            <div class="content-card">
+                <h3>Основные свойства</h3>
+                <p id="properties"></p>
+            </div>
+
+            <div class="content-card">
+                <h3>Формулы</h3>
+                <div id="formulas"></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Физические обозначения</h3>
+                <div id="symbols"></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Примеры из жизни</h3>
+                <p id="examples"></p>
+            </div>
+
+            <div class="content-card">
+                <h3>Решение задачи</h3>
+                <p id="solved"></p>
+            </div>
+
+            <div class="content-card">
+                <h3>Вывод</h3>
+                <p id="summary"></p>
+            </div>
+        </section>
+
+        <section id="modelSection">
+            <h2>Физическая модель</h2>
+            <div id="model"></div>
+        </section>
+
+        <section id="labSection">
+            <h2>Лабораторная работа</h2>
+            <p id="labDescription"></p>
+            <a id="labLink" href="#" class="button">
+                Перейти к лабораторной работе
+            </a>
+        </section>
+
+        <section id="testSection">
+            <h2>Проверка знаний</h2>
+
+            <div id="quiz"></div>
+
+            <button type="button" id="checkQuiz">
+                Проверить ответы
+            </button>
+
+            <button type="button" id="resetQuiz">
+                Пройти заново
+            </button>
+
+            <p id="quizResult"></p>
+        </section>
+
+    </main>
+
+    <script src="../js/topics.js"></script>
+    <script src="../js/lesson.js"></script>
+
+</body>
+</html>

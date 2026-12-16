@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кинематика — QUANTA LAB</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-topic="kinematics">
+<script>
+fetch("lesson.html")
+.then(r => r.text())
+.then(html => {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  document.body.innerHTML = doc.body.innerHTML;
+  document.body.dataset.topic = "kinematics";
+  const scripts = [...doc.querySelectorAll("script")];
+  scripts.forEach(s => {
+    const el = document.createElement("script");
+    el.src = s.src;
+    document.body.appendChild(el);
+  });
+});
+</script>
+</body>
+</html>
