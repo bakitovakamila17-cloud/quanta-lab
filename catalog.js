@@ -42,7 +42,7 @@ const subjects = [
 ];
 
 // ==========================================
-// ПАРАМЕТРЫ СТРАНИЦЫ
+// ПОЛУЧЕНИЕ ПАРАМЕТРОВ URL
 // ==========================================
 
 const params = new URLSearchParams(window.location.search);
@@ -58,191 +58,203 @@ const catalog = document.getElementById("catalog");
 const pageTitle = document.getElementById("pageTitle");
 const pageDescription = document.getElementById("pageDescription");
 
-// ==========================================
-// ПРОВЕРКА ЭЛЕМЕНТОВ
-// ==========================================
-
+// Проверяем наличие элементов
 if (!catalog || !pageTitle || !pageDescription) {
-
-    console.error("QUANTA LAB: Не найдены необходимые HTML-элементы.");
-
+    console.error("QUANTA LAB: Не найдены элементы каталога.");
 } else {
 
-// ==========================================
-// РЕЖИМЫ ОБУЧЕНИЯ
-// ==========================================
+    // ==========================================
+    // РЕЖИМЫ ОБУЧЕНИЯ
+    // ==========================================
 
-const modes = {
-    theory: "Теория",
-    test: "Тесты",
-    lab: "Лабораторные работы",
-    all: "Изучение темы"
-};
+    const modes = {
+        theory: "Теория",
+        test: "Тесты",
+        lab: "Лабораторные работы",
+        all: "Изучение темы"
+    };
 
-// ==========================================
-// ССЫЛКА НА СТРАНИЦУ ТЕМЫ
-// ==========================================
+    // ==========================================
+    // ССЫЛКА НА СТРАНИЦУ ТЕМЫ
+    // ==========================================
 
-function getTopicLink(topicId) {
-    return topicId + ".html";
-}
+    function getTopicLink(topicId, mode) {
 
-// ==========================================
-// СОЗДАНИЕ КАРТОЧКИ
-// ==========================================
+        const allowedModes = ["theory", "test", "lab", "all"];
 
-function makeCard(title, description, link) {
+        if (!allowedModes.includes(mode)) {
+            mode = "all";
+        }
 
-    return `
-        <a class="card" href="${link}">
-            <div class="card-icon">⚛</div>
+        // HTML-файлы тем находятся в корне проекта
+        return topicId + ".html?mode=" + encodeURIComponent(mode);
+    }
 
-            <h3>${title}</h3>
+    // ==========================================
+    // СОЗДАНИЕ КАРТОЧКИ
+    // ==========================================
 
-            <p>${description}</p>
+    function makeCard(title, description, link) {
 
-            <span>Открыть →</span>
-        </a>
-    `;
-}
+        return `
+            <a class="card" href="${link}">
+                <div class="card-icon">⚛</div>
 
-// ==========================================
-// ВЫВОД КАРТОЧЕК
-// ==========================================
+                <h3>${title}</h3>
 
-function renderCards(items) {
+                <p>${description}</p>
 
-    catalog.innerHTML = items.map(item => {
+                <span>Открыть →</span>
+            </a>
+        `;
+    }
 
-        return makeCard(
-            item.name,
-            item.description,
-            item.link
+    // ==========================================
+    // ОТОБРАЖЕНИЕ КАРТОЧЕК
+    // ==========================================
+
+    function renderCards(items) {
+
+        catalog.innerHTML = items.map(item =>
+            makeCard(
+                item.name,
+                item.description,
+                item.link
+            )
+        ).join("");
+
+    }
+
+    // ==========================================
+    // 1. ВЫБРАН РАЗДЕЛ ФИЗИКИ
+    // ==========================================
+
+    if (selectedSection) {
+
+        const section = subjects.find(
+            item => item.id === selectedSection
         );
 
-    }).join("");
-}
+        if (section) {
 
-// ==========================================
-// 1. ВЫБРАН РАЗДЕЛ ФИЗИКИ
-// ==========================================
+            pageTitle.textContent = section.name;
 
-if (selectedSection) {
+            pageDescription.textContent =
+                selectedMode
+                    ? modes[selectedMode] || "Выбери тему для изучения."
+                    : "Выбери тему для изучения.";
 
-    const section = subjects.find(
-        item => item.id === selectedSection
-    );
-
-    if (section) {
-
-        pageTitle.textContent = section.name;
-
-        pageDescription.textContent =
-            "Выбери тему для изучения.";
-
-        const cards = section.topics.map(topic => {
-
-            return {
-                name: topic[1],
-
-                description:
-                    "Изучение темы и виртуальная лабораторная работа",
-
-                link: getTopicLink(topic[0])
-            };
-
-        });
-
-        renderCards(cards);
-
-    } else {
-
-        pageTitle.textContent = "Раздел не найден";
-
-        pageDescription.textContent =
-            "Вернись в каталог и выбери существующий раздел.";
-
-        catalog.innerHTML = "";
-    }
-}
-
-// ==========================================
-// 2. ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
-// ==========================================
-
-else if (selectedMode) {
-
-    const modeName = modes[selectedMode];
-
-    if (!modeName) {
-
-        pageTitle.textContent = "Режим не найден";
-
-        pageDescription.textContent =
-            "Выбери доступный формат обучения.";
-
-        catalog.innerHTML = "";
-
-    } else {
-
-        pageTitle.textContent = modeName;
-
-        pageDescription.textContent =
-            "Выбери тему, с которой хочешь работать.";
-
-        const allTopics = [];
-
-        subjects.forEach(section => {
-
-            section.topics.forEach(topic => {
-
-                allTopics.push({
+            renderCards(
+                section.topics.map(topic => ({
 
                     name: topic[1],
 
-                    description: section.name,
+                    description: selectedMode
+                        ? modes[selectedMode] || "Изучение темы"
+                        : "Теория, тесты и лабораторные работы",
 
-                    link: getTopicLink(topic[0])
+                    link: getTopicLink(
+                        topic[0],
+                        selectedMode || "all"
+                    )
+
+                }))
+            );
+
+        } else {
+
+            pageTitle.textContent = "Раздел не найден";
+
+            pageDescription.textContent =
+                "Вернись в каталог и выбери существующий раздел.";
+
+            catalog.innerHTML = "";
+
+        }
+
+    }
+
+    // ==========================================
+    // 2. ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
+    // ==========================================
+
+    else if (selectedMode) {
+
+        const modeName = modes[selectedMode];
+
+        if (!modeName) {
+
+            pageTitle.textContent = "Режим не найден";
+
+            pageDescription.textContent =
+                "Выбери доступный формат обучения.";
+
+            catalog.innerHTML = "";
+
+        } else {
+
+            pageTitle.textContent = modeName;
+
+            pageDescription.textContent =
+                "Выбери тему, с которой хочешь работать.";
+
+            const allTopics = [];
+
+            subjects.forEach(section => {
+
+                section.topics.forEach(topic => {
+
+                    allTopics.push({
+
+                        name: topic[1],
+
+                        description: section.name,
+
+                        link: getTopicLink(
+                            topic[0],
+                            selectedMode
+                        )
+
+                    });
 
                 });
 
             });
 
-        });
+            renderCards(allTopics);
 
-        renderCards(allTopics);
+        }
+
     }
-}
 
-// ==========================================
-// 3. ГЛАВНЫЙ КАТАЛОГ
-// ==========================================
+    // ==========================================
+    // 3. ГЛАВНЫЙ КАТАЛОГ
+    // ==========================================
 
-else {
+    else {
 
-    pageTitle.textContent = "Разделы физики";
+        pageTitle.textContent = "Разделы физики";
 
-    pageDescription.textContent =
-        "Выбери раздел, а затем интересующую тебя тему.";
+        pageDescription.textContent =
+            "Выбери раздел, а затем интересующую тебя тему.";
 
-    const cards = subjects.map(section => {
+        renderCards(
 
-        return {
+            subjects.map(section => ({
 
-            name: section.name,
+                name: section.name,
 
-            description:
-                section.topics.length + " отдельных тем",
+                description:
+                    section.topics.length + " отдельных тем",
 
-            link:
-                "catalog.html?section=" +
-                encodeURIComponent(section.id)
+                link:
+                    "catalog.html?section=" +
+                    encodeURIComponent(section.id)
 
-        };
+            }))
 
-    });
+        );
 
-    renderCards(cards);
-}
+    }
 
 }
