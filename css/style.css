@@ -1,0 +1,1215 @@
+:root {
+    --bg: #070b09;
+    --panel: #101a14;
+    --panel2: #14231a;
+    --green: #42ef83;
+    --green2: #1da85a;
+    --white: #f2fff6;
+    --muted: #a9b9ad;
+    --line: #294b35;
+    --red: #ff7272;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 80% 0%, #102219 0, transparent 32%),
+        var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--green2);
+    background: var(--green);
+    color: #06130a;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin: 5px 4px 5px 0;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--green);
+    border-color: var(--line);
+}
+
+/* ОБЩИЕ КОНТЕЙНЕРЫ */
+
+.container,
+main {
+    width: min(1120px, 92%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+section {
+    max-width: 100%;
+}
+
+/* ШАПКА */
+
+header,
+.header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px max(4%, calc((100% - 1120px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(8, 15, 11, 0.96);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--white);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    min-height: 490px;
+    padding: 100px 0 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.green-text,
+.eyebrow {
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.12;
+    margin: 18px 0;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 620px;
+    margin: 12px 0 30px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 10px;
+    background: var(--green);
+    color: #06130a;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.main-button:hover {
+    background: #72ffa5;
+    transform: translateY(-3px);
+}
+
+/* СЕКЦИИ ГЛАВНОЙ */
+
+.section {
+    padding: 45px 0 55px;
+}
+
+.section h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin: 0 0 28px;
+}
+
+/* КАРТОЧКИ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 245px;
+    padding: 25px;
+    background: linear-gradient(145deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+    background: #14251a;
+    box-shadow: 0 10px 30px rgba(35, 220, 105, 0.08);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(66, 239, 131, 0.1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--green);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.card p {
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+.card > span {
+    color: var(--green);
+    font-weight: 700;
+    margin-top: auto;
+}
+
+/* КАТАЛОГ И СТАРЫЕ КЛАССЫ */
+
+.wrap {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+.top {
+    border-bottom: 1px solid var(--line);
+    background: #080f0b;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.navlinks {
+    display: flex;
+    gap: 18px;
+    color: var(--muted);
+    flex-wrap: wrap;
+}
+
+.navlinks a:hover {
+    color: var(--green);
+}
+
+.pagehead {
+    padding: 36px 0 22px;
+}
+
+.pagehead h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 8px 0;
+}
+
+.crumb {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.tab {
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+}
+
+.tab:hover,
+.tab.active {
+    background: var(--green);
+    color: #06130a;
+    border-color: var(--green);
+}
+
+/* УРОКИ И ТЕОРИЯ */
+
+.lesson-container {
+    padding-top: 35px;
+}
+
+.lesson-heading {
+    padding: 25px 0;
+}
+
+.lesson-heading h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 10px 0;
+}
+
+.section-label {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.panel h2,
+.panel h3 {
+    margin-top: 0;
+}
+
+.theory p {
+    color: #d4e3d8;
+}
+
+.theory-block {
+    margin: 25px 0;
+}
+
+.theory-block h3 {
+    color: var(--green);
+    font-size: 18px;
+}
+
+.formula {
+    border-left: 3px solid var(--green);
+    background: #0b1510;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.formula small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.symbols-grid {
+    display: grid;
+    gap: 8px;
+}
+
+.symbol {
+    display: grid;
+    grid-template-columns: 65px 1fr 100px;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #203729;
+}
+
+.symbol b {
+    color: var(--green);
+}
+
+/* ФИЗИЧЕСКИЕ МОДЕЛИ */
+
+.model-container,
+.model {
+    min-height: 255px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #152d1e, #08110b);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.model-container svg,
+.model svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+}
+
+/* ЛАБОРАТОРНАЯ РАБОТА */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.lab-controls,
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.input-group,
+.control {
+    background: #0a130d;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.input-group label,
+.control label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.control input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    background: #101a14;
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.result-panel {
+    background: #0a130d;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+.lab-result,
+.result {
+    font-size: 22px;
+    color: var(--green);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+/* ЖУРНАЛ ИЗМЕРЕНИЙ */
+
+.table-wrapper,
+.tablewrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+}
+
+td, th {
+    padding: 9px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+th {
+    color: var(--green);
+}
+
+.journal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* ТЕСТЫ */
+
+.quiz-q {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.quiz-q p {
+    font-weight: 700;
+    margin: 0 0 9px;
+}
+
+.option {
+    display: block;
+    padding: 9px 12px;
+    margin: 7px 0;
+    background: #0a130d;
+    border: 1px solid #203729;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option:hover {
+    border-color: var(--green);
+}
+
+.option:has(input:checked) {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.feedback {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.good {
+    color: var(--green);
+}
+
+.bad {
+    color: var(--red);
+}
+
+.quiz-result {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* КНОПКИ И ССЫЛКИ */
+
+.back-link {
+    margin: 30px 0;
+}
+
+.back-link a {
+    color: var(--green);
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+/* ПОДВАЛ */
+
+footer,
+.footer {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding: 25px 4%;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 760px) {
+    header,
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 4%;
+    }
+
+    nav {
+        justify-content: flex-start;
+        gap: 12px 18px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 65px 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .controls,
+    .lab-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .section {
+        padding: 30px 0;
+    }
+
+    .symbol {
+        grid-template-columns: 45px 1fr 65px;
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* ==========================================
+   ДИЗАЙН ТЕСТОВ QUANTA LAB
+========================================== */
+
+#quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.question {
+    position: relative;
+    padding: 22px;
+    background: linear-gradient(145deg, #14231a, #0d1711);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    transition: 0.2s;
+    min-width: 0;
+}
+
+.question:hover {
+    border-color: var(--green2);
+    box-shadow: 0 5px 20px rgba(66, 239, 131, 0.06);
+}
+
+.question > p:first-child {
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 17px;
+    line-height: 1.5;
+}
+
+.answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    margin: 9px 0;
+    background: #09130d;
+    border: 1px solid #294b35;
+    border-radius: 10px;
+    color: #d4e3d8;
+    cursor: pointer;
+    transition: 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.answer:hover {
+    border-color: var(--green);
+    background: #112219;
+    color: var(--white);
+}
+
+.answer input {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin: 3px 0 0;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.answer:has(input:checked) {
+    border-color: var(--green);
+    background: rgba(66, 239, 131, 0.09);
+    color: var(--green);
+}
+
+/* ПРАВИЛЬНЫЙ ОТВЕТ */
+
+.question.correct {
+    border-color: var(--green);
+    background: linear-gradient(145deg, #142b1c, #0d1711);
+}
+
+.question.correct .feedback {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* НЕПРАВИЛЬНЫЙ ОТВЕТ */
+
+.question.wrong {
+    border-color: #a94444;
+    background: linear-gradient(145deg, #281717, #10100e);
+}
+
+.question.wrong .feedback {
+    color: #ff8585;
+    font-weight: 700;
+}
+
+/* СООБЩЕНИЕ ПОСЛЕ ОТВЕТА */
+
+.feedback {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #09130d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* РЕЗУЛЬТАТ ТЕСТА */
+
+#quizResult {
+    margin-top: 22px;
+    padding: 20px;
+    background: #102219;
+    border: 1px solid var(--green2);
+    border-radius: 13px;
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+/* КНОПКИ ТЕСТА */
+
+#checkQuiz,
+#resetQuiz {
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+#resetQuiz {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--line);
+}
+
+#resetQuiz:hover {
+    background: #14231a;
+    border-color: var(--green);
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 760px) {
+    .question {
+        padding: 16px;
+    }
+
+    .question > p:first-child {
+        font-size: 15px;
+    }
+
+    .answer {
+        padding: 11px;
+        font-size: 14px;
+    }
+
+    #quizResult {
+        font-size: 16px;
+    }
+}
+
+
+/* ==========================================
+   QUANTA LAB — ОБНОВЛЁННЫЙ ДИЗАЙН ТЕОРИИ
+========================================== */
+
+.lesson-container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 65px;
+}
+
+/* ШАПКА ТЕМЫ */
+
+.lesson-heading {
+    position: relative;
+    padding: 35px;
+    margin: 20px 0 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(56,232,121,.13), transparent 35%),
+        linear-gradient(135deg, #14251a, #0c1710);
+    border: 1px solid #294b35;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.lesson-heading::after {
+    content: "QUANTA";
+    position: absolute;
+    right: 20px;
+    bottom: -35px;
+    font-size: clamp(65px, 12vw, 130px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: rgba(56,232,121,.035);
+    pointer-events: none;
+}
+
+.lesson-heading .crumb,
+.lesson-heading .section-label {
+    position: relative;
+    z-index: 1;
+    color: #38e879;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.lesson-heading h1 {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 5px 0;
+    color: #f1f7f2;
+}
+
+.lesson-heading p {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    color: #a5b6aa;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ОСНОВНЫЕ БЛОКИ */
+
+.panel {
+    background: linear-gradient(145deg, #14231a, #0d1711);
+    border: 1px solid #294b35;
+    border-radius: 17px;
+    padding: 27px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+    transition: border-color .2s, transform .2s;
+}
+
+.panel:hover {
+    border-color: rgba(56,232,121,.55);
+}
+
+.panel > h2 {
+    font-size: 25px;
+    line-height: 1.3;
+    color: #f1f7f2;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #294b35;
+}
+
+.panel > h2::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 23px;
+    margin-right: 12px;
+    vertical-align: -3px;
+    background: #38e879;
+    border-radius: 5px;
+}
+
+.panel h3 {
+    color: #38e879;
+    font-size: 19px;
+    margin: 25px 0 12px;
+}
+
+/* ТЕОРЕТИЧЕСКИЙ МАТЕРИАЛ */
+
+.theory {
+    color: #dce9df;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.theory p {
+    color: #cbd9cf;
+    margin: 12px 0 18px;
+}
+
+.theory strong,
+.theory b {
+    color: #f1f7f2;
+}
+
+.theory ul,
+.theory ol {
+    padding-left: 25px;
+    margin: 12px 0 20px;
+}
+
+.theory li {
+    color: #cbd9cf;
+    padding: 5px 0;
+}
+
+.theory li::marker {
+    color: #38e879;
+}
+
+/* ОТДЕЛЬНЫЕ ТЕМАТИЧЕСКИЕ БЛОКИ */
+
+.theory-block {
+    position: relative;
+    margin: 25px 0;
+    padding: 20px 22px;
+    background: rgba(5,15,9,.48);
+    border: 1px solid #203b2a;
+    border-radius: 13px;
+}
+
+.theory-block h3 {
+    margin: 0 0 13px;
+    color: #42ef83;
+    font-size: 19px;
+}
+
+.theory-block p:last-child {
+    margin-bottom: 0;
+}
+
+/* ФОРМУЛЫ */
+
+.formula {
+    position: relative;
+    margin: 16px 0;
+    padding: 18px 20px;
+    background: linear-gradient(100deg, rgba(56,232,121,.10), rgba(56,232,121,.025));
+    border: 1px solid rgba(56,232,121,.25);
+    border-left: 4px solid #38e879;
+    border-radius: 11px;
+    color: #f1fff4;
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.formula small {
+    display: block;
+    margin-top: 8px;
+    color: #a5b6aa;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ОБОЗНАЧЕНИЯ ФИЗИЧЕСКИХ ВЕЛИЧИН */
+
+.symbols-grid {
+    display: grid;
+    gap: 0;
+    margin-top: 15px;
+    border: 1px solid #294b35;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.symbol {
+    display: grid;
+    grid-template-columns: 75px minmax(0,1fr) 100px;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 16px;
+    background: #101e16;
+    border-bottom: 1px solid #203729;
+}
+
+.symbol:last-child {
+    border-bottom: none;
+}
+
+.symbol:nth-child(even) {
+    background: #0c1810;
+}
+
+.symbol b {
+    color: #42ef83;
+    font-size: 17px;
+}
+
+.symbol span {
+    color: #d4e3d8;
+}
+
+.symbol small {
+    color: #a5b6aa;
+    text-align: right;
+}
+
+/* ИЛЛЮСТРАЦИИ И МОДЕЛИ */
+
+.model-container,
+.model {
+    min-height: 260px;
+    margin: 20px 0;
+    background:
+        radial-gradient(circle at center, #183322, #09120c 75%);
+    border: 1px solid #294b35;
+    border-radius: 15px;
+}
+
+.model-container svg,
+.model svg {
+    max-width: 100%;
+    max-height: 350px;
+}
+
+/* ВКЛАДКИ */
+
+.tabs {
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tab {
+    padding: 10px 17px;
+    border-radius: 9px;
+    background: #101e16;
+    border: 1px solid #294b35;
+    color: #a5b6aa;
+    transition: .2s;
+}
+
+.tab:hover,
+.tab.active {
+    background: #38e879;
+    color: #07110c;
+    border-color: #38e879;
+}
+
+/* ССЫЛКА НАЗАД */
+
+.back-link {
+    margin: 25px 0;
+}
+
+.back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #38e879;
+    font-weight: 700;
+    padding: 10px 15px;
+    background: rgba(56,232,121,.07);
+    border: 1px solid #294b35;
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.back-link a:hover {
+    background: rgba(56,232,121,.15);
+    border-color: #38e879;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .lesson-container {
+        width: 92%;
+        padding-top: 18px;
+        padding-bottom: 40px;
+    }
+
+    .lesson-heading {
+        padding: 24px 20px;
+        margin: 12px 0 20px;
+        border-radius: 15px;
+    }
+
+    .lesson-heading h1 {
+        font-size: 31px;
+    }
+
+    .lesson-heading p {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 19px 16px;
+        margin-bottom: 16px;
+        border-radius: 13px;
+    }
+
+    .panel > h2 {
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .panel h3,
+    .theory-block h3 {
+        font-size: 17px;
+    }
+
+    .theory {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .theory-block {
+        padding: 16px;
+        margin: 19px 0;
+    }
+
+    .formula {
+        padding: 14px;
+        font-size: 17px;
+    }
+
+    .symbol {
+        grid-template-columns: 45px minmax(0,1fr);
+        gap: 7px;
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .symbol small {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .model-container,
+    .model {
+        min-height: 190px;
+    }
+
+    .tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 7px;
+    }
+
+    .tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+/* НЕБОЛЬШИЕ ЭКРАНЫ */
+
+@media (max-width: 360px) {
+    .lesson-heading h1 {
+        font-size: 27px;
+    }
+
+    .panel {
+        padding: 15px 12px;
+    }
+
+    .formula {
+        font-size: 15px;
+    }
+}
