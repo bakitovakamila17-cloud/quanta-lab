@@ -58,9 +58,14 @@ const catalog = document.getElementById("catalog");
 const pageTitle = document.getElementById("pageTitle");
 const pageDescription = document.getElementById("pageDescription");
 
-// Проверяем наличие элементов
+// ==========================================
+// ПРОВЕРКА ЭЛЕМЕНТОВ
+// ==========================================
+
 if (!catalog || !pageTitle || !pageDescription) {
+
     console.error("QUANTA LAB: Не найдены элементы каталога.");
+
 } else {
 
     // ==========================================
@@ -86,8 +91,10 @@ if (!catalog || !pageTitle || !pageDescription) {
             mode = "all";
         }
 
-        // HTML-файлы тем находятся в корне проекта
-        return topicId + ".html?mode=" + encodeURIComponent(mode);
+        return "lesson.html?topic=" +
+            encodeURIComponent(topicId) +
+            "&mode=" +
+            encodeURIComponent(mode);
     }
 
     // ==========================================
@@ -116,11 +123,13 @@ if (!catalog || !pageTitle || !pageDescription) {
     function renderCards(items) {
 
         catalog.innerHTML = items.map(item =>
+
             makeCard(
                 item.name,
                 item.description,
                 item.link
             )
+
         ).join("");
 
     }
@@ -145,6 +154,7 @@ if (!catalog || !pageTitle || !pageDescription) {
                     : "Выбери тему для изучения.";
 
             renderCards(
+
                 section.topics.map(topic => ({
 
                     name: topic[1],
@@ -159,6 +169,7 @@ if (!catalog || !pageTitle || !pageDescription) {
                     )
 
                 }))
+
             );
 
         } else {
