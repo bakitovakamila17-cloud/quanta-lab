@@ -4,13 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b09">
     <title>Разделы | QUANTA LAB</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 <header>
-    <a class="logo" href="index.html">QUANTA<span>LAB</span></a>
+    <a class="logo" href="index.html">
+        QUANTA<span>LAB</span>
+    </a>
+
     <nav>
         <a href="index.html">Главная</a>
         <a href="catalog.html?mode=theory">Теория</a>
@@ -20,17 +25,31 @@
 </header>
 
 <main class="section">
+
     <p class="green-text">QUANTA LAB / ОБУЧЕНИЕ</p>
+
     <h1 id="pageTitle">Разделы физики</h1>
+
     <p id="pageDescription" class="hero-description">
         Выбери раздел, а затем интересующую тебя тему.
     </p>
 
-    <div id="catalog" class="cards"></div>
+    <div id="catalog" class="cards">
+        <!-- Карточки автоматически появятся через JavaScript -->
+    </div>
+
+    <div class="back-link">
+        <a href="index.html">← Вернуться на главную</a>
+    </div>
+
 </main>
 
-<footer>QUANTA LAB © 2026</footer>
+<footer>
+    QUANTA LAB © 2026 | Виртуальная физическая лаборатория
+</footer>
 
-<script src="js/catalog.js"></script>
+<!-- ВАЖНО: catalog.js находится в корне репозитория -->
+<script src="catalog.js"></script>
+
 </body>
 </html>
