@@ -1,3 +1,4 @@
+
 // ==========================================
 // QUANTA LAB — КАТАЛОГ ФИЗИКИ
 // ==========================================
@@ -80,26 +81,25 @@ const modes = {
 
 function getTopicLink(topicId, mode) {
 
-    // ЛАБОРАТОРНАЯ РАБОТА:
+    // ЛАБОРАТОРНАЯ РАБОТА
     // СРАЗУ ОТКРЫВАЕТСЯ ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ
 
     if (mode === "lab") {
-        return "lessons/universal-lab.html?topic=" +
+        return "universal-lab.html?topic=" +
             encodeURIComponent(topicId);
     }
 
-    // ТЕОРИЯ И ТЕСТЫ:
-    // ОСТАЮТСЯ НА СТАРОЙ СТРАНИЦЕ
+    // ТЕОРИЯ И ТЕСТЫ
 
     if (mode === "theory" || mode === "test") {
-        return "lessons/lesson.html?topic=" +
+        return "lesson.html?topic=" +
             encodeURIComponent(topicId) +
             "&mode=" + encodeURIComponent(mode);
     }
 
     // ПОЛНОЕ ИЗУЧЕНИЕ ТЕМЫ
 
-    return "lessons/lesson.html?topic=" +
+    return "lesson.html?topic=" +
         encodeURIComponent(topicId) +
         "&mode=all";
 }
