@@ -42,7 +42,7 @@ const subjects = [
 ];
 
 // ==========================================
-// ПОЛУЧЕНИЕ ПАРАМЕТРОВ URL
+// ПОЛУЧЕНИЕ ПАРАМЕТРОВ ИЗ URL
 // ==========================================
 
 const params = new URLSearchParams(window.location.search);
@@ -58,214 +58,238 @@ const catalog = document.getElementById("catalog");
 const pageTitle = document.getElementById("pageTitle");
 const pageDescription = document.getElementById("pageDescription");
 
-// ==========================================
-// ПРОВЕРКА ЭЛЕМЕНТОВ
-// ==========================================
-
 if (!catalog || !pageTitle || !pageDescription) {
-
-    console.error("QUANTA LAB: Не найдены элементы каталога.");
-
+    console.error(
+        "QUANTA LAB: Не найдены элементы catalog, pageTitle или pageDescription."
+    );
 } else {
 
-    // ==========================================
-    // РЕЖИМЫ ОБУЧЕНИЯ
-    // ==========================================
+// ==========================================
+// НАЗВАНИЯ РЕЖИМОВ
+// ==========================================
 
-    const modes = {
-        theory: "Теория",
-        test: "Тесты",
-        lab: "Лабораторные работы",
-        all: "Изучение темы"
-    };
+const modes = {
+    theory: "Теория",
+    test: "Тесты",
+    lab: "Лабораторные работы",
+    all: "Изучение темы"
+};
 
-    // ==========================================
-    // ССЫЛКА НА СТРАНИЦУ ТЕМЫ
-    // ==========================================
+// ==========================================
+// СОЗДАНИЕ ССЫЛКИ НА ТЕМУ
+// ==========================================
 
-    function getTopicLink(topicId, mode) {
+function getTopicLink(topicId, mode) {
 
-        const allowedModes = ["theory", "test", "lab", "all"];
+    // ЛАБОРАТОРНАЯ РАБОТА:
+    // СРАЗУ ОТКРЫВАЕТСЯ ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ
 
-        if (!allowedModes.includes(mode)) {
-            mode = "all";
-        }
+    if (mode === "lab") {
+        return "lessons/universal-lab.html?topic=" +
+            encodeURIComponent(topicId);
+    }
 
-        return "lesson.html?topic=" +
+    // ТЕОРИЯ И ТЕСТЫ:
+    // ОСТАЮТСЯ НА СТАРОЙ СТРАНИЦЕ
+
+    if (mode === "theory" || mode === "test") {
+        return "lessons/lesson.html?topic=" +
             encodeURIComponent(topicId) +
-            "&mode=" +
-            encodeURIComponent(mode);
+            "&mode=" + encodeURIComponent(mode);
     }
 
-    // ==========================================
-    // СОЗДАНИЕ КАРТОЧКИ
-    // ==========================================
+    // ПОЛНОЕ ИЗУЧЕНИЕ ТЕМЫ
 
-    function makeCard(title, description, link) {
+    return "lessons/lesson.html?topic=" +
+        encodeURIComponent(topicId) +
+        "&mode=all";
+}
 
-        return `
-            <a class="card" href="${link}">
-                <div class="card-icon">⚛</div>
+// ==========================================
+// СОЗДАНИЕ КАРТОЧКИ
+// ==========================================
 
-                <h3>${title}</h3>
+function makeCard(title, description, link, mode) {
 
-                <p>${description}</p>
+    let buttonText = "Открыть тему →";
 
-                <span>Открыть →</span>
-            </a>
-        `;
+    if (mode === "lab") {
+        buttonText = "Открыть лабораторную →";
     }
 
-    // ==========================================
-    // ОТОБРАЖЕНИЕ КАРТОЧЕК
-    // ==========================================
-
-    function renderCards(items) {
-
-        catalog.innerHTML = items.map(item =>
-
-            makeCard(
-                item.name,
-                item.description,
-                item.link
-            )
-
-        ).join("");
-
+    if (mode === "theory") {
+        buttonText = "Изучить теорию →";
     }
 
-    // ==========================================
-    // 1. ВЫБРАН РАЗДЕЛ ФИЗИКИ
-    // ==========================================
+    if (mode === "test") {
+        buttonText = "Пройти тест →";
+    }
 
-    if (selectedSection) {
+    return `
+        <a class="card" href="${link}">
+            <div class="card-icon">⚛</div>
 
-        const section = subjects.find(
-            item => item.id === selectedSection
+            <h3>${title}</h3>
+
+            <p>${description}</p>
+
+            <span>${buttonText}</span>
+        </a>
+    `;
+}
+
+// ==========================================
+// ОТОБРАЖЕНИЕ КАРТОЧЕК
+// ==========================================
+
+function renderCards(items, mode = "") {
+
+    catalog.innerHTML = items.map(item =>
+        makeCard(
+            item.name,
+            item.description,
+            item.link,
+            mode
+        )
+    ).join("");
+}
+
+// ==========================================
+// 1. ВЫБРАН РАЗДЕЛ ФИЗИКИ
+// ==========================================
+
+if (selectedSection) {
+
+    const section = subjects.find(
+        item => item.id === selectedSection
+    );
+
+    if (section) {
+
+        pageTitle.textContent = section.name;
+
+        pageDescription.textContent =
+            selectedMode
+                ? modes[selectedMode] || "Выбери тему для изучения."
+                : "Выбери тему для изучения.";
+
+        renderCards(
+
+            section.topics.map(topic => ({
+
+                name: topic[1],
+
+                description: selectedMode === "lab"
+                    ? "Виртуальная лабораторная работа"
+                    : selectedMode === "test"
+                        ? "Проверь свои знания"
+                        : selectedMode === "theory"
+                            ? "Теоретический материал"
+                            : "Теория, тест и лабораторная работа",
+
+                link: getTopicLink(
+                    topic[0],
+                    selectedMode || "all"
+                )
+
+            })),
+
+            selectedMode || "all"
+
         );
 
-        if (section) {
+    } else {
 
-            pageTitle.textContent = section.name;
+        pageTitle.textContent = "Раздел не найден";
 
-            pageDescription.textContent =
-                selectedMode
-                    ? modes[selectedMode] || "Выбери тему для изучения."
-                    : "Выбери тему для изучения.";
+        pageDescription.textContent =
+            "Вернись в каталог и выбери существующий раздел.";
 
-            renderCards(
+        catalog.innerHTML = "";
+    }
+}
 
-                section.topics.map(topic => ({
+// ==========================================
+// 2. ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
+// ==========================================
+
+else if (selectedMode) {
+
+    const modeName = modes[selectedMode];
+
+    if (!modeName) {
+
+        pageTitle.textContent = "Режим не найден";
+
+        pageDescription.textContent =
+            "Выбери доступный формат обучения.";
+
+        catalog.innerHTML = "";
+
+    } else {
+
+        pageTitle.textContent = modeName;
+
+        pageDescription.textContent =
+            "Выбери тему, с которой хочешь работать.";
+
+        const allTopics = [];
+
+        subjects.forEach(section => {
+
+            section.topics.forEach(topic => {
+
+                allTopics.push({
 
                     name: topic[1],
 
-                    description: selectedMode
-                        ? modes[selectedMode] || "Изучение темы"
-                        : "Теория, тесты и лабораторные работы",
+                    description:
+                        selectedMode === "lab"
+                            ? section.name + " — виртуальная лаборатория"
+                            : section.name,
 
                     link: getTopicLink(
                         topic[0],
-                        selectedMode || "all"
+                        selectedMode
                     )
-
-                }))
-
-            );
-
-        } else {
-
-            pageTitle.textContent = "Раздел не найден";
-
-            pageDescription.textContent =
-                "Вернись в каталог и выбери существующий раздел.";
-
-            catalog.innerHTML = "";
-
-        }
-
-    }
-
-    // ==========================================
-    // 2. ВЫБРАН ФОРМАТ ОБУЧЕНИЯ
-    // ==========================================
-
-    else if (selectedMode) {
-
-        const modeName = modes[selectedMode];
-
-        if (!modeName) {
-
-            pageTitle.textContent = "Режим не найден";
-
-            pageDescription.textContent =
-                "Выбери доступный формат обучения.";
-
-            catalog.innerHTML = "";
-
-        } else {
-
-            pageTitle.textContent = modeName;
-
-            pageDescription.textContent =
-                "Выбери тему, с которой хочешь работать.";
-
-            const allTopics = [];
-
-            subjects.forEach(section => {
-
-                section.topics.forEach(topic => {
-
-                    allTopics.push({
-
-                        name: topic[1],
-
-                        description: section.name,
-
-                        link: getTopicLink(
-                            topic[0],
-                            selectedMode
-                        )
-
-                    });
 
                 });
 
             });
 
-            renderCards(allTopics);
+        });
 
-        }
-
+        renderCards(allTopics, selectedMode);
     }
+}
 
-    // ==========================================
-    // 3. ГЛАВНЫЙ КАТАЛОГ
-    // ==========================================
+// ==========================================
+// 3. ГЛАВНЫЙ КАТАЛОГ
+// ==========================================
 
-    else {
+else {
 
-        pageTitle.textContent = "Разделы физики";
+    pageTitle.textContent = "Разделы физики";
 
-        pageDescription.textContent =
-            "Выбери раздел, а затем интересующую тебя тему.";
+    pageDescription.textContent =
+        "Выбери раздел, а затем интересующую тебя тему.";
 
-        renderCards(
+    renderCards(
 
-            subjects.map(section => ({
+        subjects.map(section => ({
 
-                name: section.name,
+            name: section.name,
 
-                description:
-                    section.topics.length + " отдельных тем",
+            description:
+                section.topics.length + " отдельных тем",
 
-                link:
-                    "catalog.html?section=" +
-                    encodeURIComponent(section.id)
+            link:
+                "catalog.html?section=" +
+                encodeURIComponent(section.id)
 
-            }))
+        }))
 
-        );
-
-    }
+    );
+}
 
 }
